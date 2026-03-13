@@ -1,0 +1,15 @@
+/* app/assets/stylesheets/_chat_styles.scss */
+
+.chat-box {
+  /* Garante que o texto da IA não fique grudado nas bordas */
+  line-height: 1.6;
+
+  p { margin-bottom: 10px; }
+
+  ul, ol {
+    margin-left: 20px;
+    margin-bottom: 10px;
+  }
+
+  strong { font-weight: bold; }
+}

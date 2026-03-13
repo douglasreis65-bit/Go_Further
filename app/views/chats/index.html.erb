@@ -1,0 +1,45 @@
+<div class="container mt-5">
+  <div class="mb-5">
+    <h1 class="fw-bold display-5">Minhas Descobertas de Viagem</h1>
+    <p class="text-muted">Não perca tempo com o óbvio. Explore lugares autênticos e vivencie a cidade como um autêntico local.</p>
+  </div>
+
+  <div class="row">
+    <% if @chats.any? %>
+      <% @chats.each do |chat| %>
+        <div class="col-12 col-md-6 col-lg-4 mb-4" id="<%= dom_id chat %>">
+          <div class="card h-100 shadow-sm border-0 transition-hover">
+            <div class="card-body">
+              <h5 class="card-title fw-bold text-dark mb-2">
+                <i class="bi bi-geo-alt-fill text-primary me-1"></i>
+                <%= chat.title %>
+              </h5>
+
+              <p class="text-muted small mb-4">
+                <i class="bi bi-calendar3 me-1"></i>
+                <%= chat.created_at.strftime("%d/%m/%Y") %>
+              </p>
+            </div>
+
+            <div class="card-footer bg-transparent border-0 pb-3 d-flex justify-content-between align-items-center">
+              <%= link_to chat_path(chat), class: "btn btn-link text-primary p-0 text-decoration-none fw-bold small" do %>
+                Saber mais <i class="bi bi-arrow-right ms-1"></i>
+              <% end %>
+
+              <%= link_to chat_path(chat),
+                          data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir este roteiro?" },
+                          class: "btn btn-outline-danger btn-sm rounded-circle border-0",
+                          title: "Excluir Roteiro" do %>
+                <i class="bi bi-trash"></i>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="col-12 text-center py-5">
+        <p class="text-muted fs-5">Nenhum roteiro encontrado.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

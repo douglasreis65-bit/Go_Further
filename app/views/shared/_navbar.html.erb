@@ -1,0 +1,39 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top py-3">
+  <div class="container">
+    <%= link_to root_path, class: "navbar-brand d-flex align-items-center" do %>
+      <span class="fs-4 fw-bold text-primary">Go<span class="text-dark">_Further</span></span>
+    <% end %>
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <% if user_signed_in? %>
+          <li class="nav-item">
+            <%= link_to "Meus Roteiros", chats_path, class: "nav-link px-3 fw-medium" %>
+          </li>
+          <li class="nav-item dropdown px-3">
+            <a class="nav-link dropdown-toggle fw-medium" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <%= current_user.email.split('@').first.capitalize %>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" aria-labelledby="userDropdown">
+              <li><%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "dropdown-item text-danger" %></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <%= link_to "Nova Descoberta", new_chat_path, class: "btn btn-primary rounded-pill px-4 shadow-sm fw-bold" %>
+          </li>
+        <% else %>
+          <li class="nav-item">
+            <%= link_to "Entrar", new_user_session_path, class: "nav-link px-3" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Criar Conta", new_user_registration_path, class: "btn btn-outline-primary rounded-pill px-4 ms-lg-2" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>

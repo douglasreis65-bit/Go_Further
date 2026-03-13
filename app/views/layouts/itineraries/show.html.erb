@@ -1,0 +1,6 @@
+<h1>Roteiro para <%= @itinerary.city %></h1>
+
+<% if @itinerary.user == current_user %>
+  <%= link_to "Apagar este roteiro", itinerary_path(@itinerary),
+      data: { turbo_method: :delete } %>
+<% end %>

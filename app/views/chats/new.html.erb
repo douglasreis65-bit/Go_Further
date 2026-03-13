@@ -1,0 +1,21 @@
+<%= simple_form_for(@chat) do |f| %>
+  <%= f.input :title,
+              label: "Para qual cidade está pensando em ir?",
+              label_html: { class: "fw-bold fs-5 mb-2" },
+              placeholder: "Ex: São Paulo, Paris, Tóquio..." %>
+
+  <div class="mt-4">
+    <label class="fw-bold fs-5 mb-2">O que você pretende explorar?</label>
+
+    <%= f.input :category,
+                collection: ["Bares", "Restaurantes", "Baladas", "Pontos Turísticos 'Lado B'", "Eventos de Rua"],
+                as: :check_boxes,
+                label: false,                # Remove o label principal
+                legend_tag_html: { class: "d-none" }, # Esconde a legenda "Category"
+                item_wrapper_class: 'form-check mb-2 ms-2' %>
+  </div>
+
+  <div class="mt-4">
+    <%= f.button :submit, "Gerar Roteiro", class: "btn btn-primary rounded-pill px-5 py-2 shadow-sm fw-bold" %>
+  </div>
+<% end %>

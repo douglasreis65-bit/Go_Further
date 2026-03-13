@@ -1,0 +1,53 @@
+<div class="container mt-4 mb-5" style="max-width: 800px;">
+
+  <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-4">
+    <h1 class="h5 mb-0 text-secondary">Roteiro de Viagem</h1>
+    <%= link_to "Sair do Chat", chats_path, class: "btn btn-light btn-sm border" %>
+  </div>
+
+  <div class="card mb-4 bg-light border-0">
+    <div class="card-body">
+      <h6 class="card-subtitle mb-2 text-muted fw-bold small text-uppercase">Informações Iniciais</h6>
+      <div class="row">
+        <div class="col-sm-6">
+          <p class="mb-1"><strong>Destino:</strong> <%= @chat.title %></p>
+        </div>
+        <div class="col-sm-6">
+          <p class="mb-1"><strong>Interesses:</strong>
+            <% if @chat.category.present? %>
+              <%= @chat.category.is_a?(Array) ? @chat.category.reject(&:blank?).join(", ") : @chat.category %>
+            <% else %>
+              <span class="text-muted">Nenhuma categoria selecionada</span>
+            <% end %>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-container mb-4" style="min-height: 300px;">
+    <% @chat.messages.each do |message| %>
+      <% if message.content.present? %>
+        <div class="mb-4">
+          <div class="fw-bold mb-1 <%= message.role == 'user' ? 'text-primary' : 'text-success' %>">
+            <%= message.role == 'user' ? "Você" : "Go_Further IA" %>
+          </div>
+          <div class="p-3 rounded bg-white border shadow-sm message-body">
+            <%= sanitize message.content %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="sticky-bottom bg-white pt-3 border-top">
+    <%= simple_form_for [@chat, @message], html: { class: "d-flex gap-2" } do |f| %>
+      <%= f.input :content,
+                  label: false,
+                  placeholder: "Pergunte algo sobre #{@chat.title}...",
+                  wrapper_html: { class: "flex-grow-1 mb-0" },
+                  input_html: { class: "form-control", autofocus: true } %>
+      <%= f.button :submit, "Enviar", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>

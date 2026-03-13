@@ -10,3 +10,9 @@
 // Your CSS partials
 @import "components/index";
 @import "pages/index";
+
+// app/assets/stylesheets/application.scss
+@import "bootstrap"; // Se estiver usando a gem bootstrap
+@import "chat_styles"; // Não precisa colocar o "_" nem o ".scss" aqui
+
+@import "chat_styles";
