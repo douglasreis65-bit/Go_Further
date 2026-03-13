@@ -1,38 +1,27 @@
-<div class="container mt-4 mb-5" style="max-width: 800px;">
+<div class="container mt-4 mb-5" style="max-width: 750px;">
 
-  <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-4">
-    <h1 class="h5 mb-0 text-secondary">Roteiro de Viagem</h1>
-    <%= link_to "Sair do Chat", chats_path, class: "btn btn-light btn-sm border" %>
-  </div>
-
-  <div class="card mb-4 bg-light border-0">
-    <div class="card-body">
-      <h6 class="card-subtitle mb-2 text-muted fw-bold small text-uppercase">Informações Iniciais</h6>
-      <div class="row">
-        <div class="col-sm-6">
-          <p class="mb-1"><strong>Destino:</strong> <%= @chat.title %></p>
-        </div>
-        <div class="col-sm-6">
-          <p class="mb-1"><strong>Interesses:</strong>
-            <% if @chat.category.present? %>
-              <%= @chat.category.is_a?(Array) ? @chat.category.reject(&:blank?).join(", ") : @chat.category %>
-            <% else %>
-              <span class="text-muted">Nenhuma categoria selecionada</span>
-            <% end %>
-          </p>
-        </div>
-      </div>
+  <%# Cabeçalho Minimalista %>
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h1 class="h3 mb-0 fw-bold"><%= @chat.title %></h1>
+      <small class="text-muted text-uppercase fw-semibold" style="letter-spacing: 1px;">Roteiro de Viagem</small>
     </div>
+    <%= link_to chats_path, class: "btn btn-outline-secondary btn-sm rounded-pill px-3" do %>
+      <i class="bi bi-arrow-left"></i> Voltar
+    <% end %>
   </div>
 
-  <div class="chat-container mb-4" style="min-height: 300px;">
+  <hr class="opacity-10 mb-4">
+
+  <%# Área de Mensagens %>
+  <div class="chat-messages mb-5" style="min-height: 400px;">
     <% @chat.messages.each do |message| %>
       <% if message.content.present? %>
-        <div class="mb-4">
-          <div class="fw-bold mb-1 <%= message.role == 'user' ? 'text-primary' : 'text-success' %>">
+        <div class="mb-4 <%= message.role == 'user' ? 'text-end ms-5' : 'me-5' %>">
+          <div class="small fw-bold mb-1 <%= message.role == 'user' ? 'text-primary' : 'text-success' %>">
             <%= message.role == 'user' ? "Você" : "Go_Further IA" %>
           </div>
-          <div class="p-3 rounded bg-white border shadow-sm message-body">
+          <div class="p-3 rounded-4 shadow-sm border <%= message.role == 'user' ? 'bg-primary text-white border-primary' : 'bg-light text-dark' %>">
             <%= sanitize message.content %>
           </div>
         </div>
@@ -40,14 +29,15 @@
     <% end %>
   </div>
 
-  <div class="sticky-bottom bg-white pt-3 border-top">
+  <%# Input Fixo na Base %>
+  <div class="sticky-bottom bg-white py-3 border-top">
     <%= simple_form_for [@chat, @message], html: { class: "d-flex gap-2" } do |f| %>
       <%= f.input :content,
                   label: false,
-                  placeholder: "Pergunte algo sobre #{@chat.title}...",
+                  placeholder: "Dicas de bares, restaurantes, museus...",
                   wrapper_html: { class: "flex-grow-1 mb-0" },
-                  input_html: { class: "form-control", autofocus: true } %>
-      <%= f.button :submit, "Enviar", class: "btn btn-primary" %>
+                  input_html: { class: "form-control rounded-pill px-4 shadow-sm", autofocus: true } %>
+      <%= f.button :submit, "Enviar", class: "btn btn-primary rounded-circle shadow-sm px-3" %>
     <% end %>
   </div>
 </div>

@@ -1,1 +1,29 @@
 // Specific CSS for your home-page
+/* app/assets/stylesheets/home.css */
+
+// app/assets/stylesheets/pages/_home.scss
+
+// app/assets/stylesheets/pages/_home.scss
+// app/assets/stylesheets/pages/_home.scss
+
+// app/assets/stylesheets/pages/_home.scss
+
+.home-banner {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+              asset-url("background.png");
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat;
+
+  /* Garante que ocupe a tela toda */
+  width: 100vw; // 100% da largura da janela (Viewport Width)
+  height: 100vh; // 100% da altura da janela (Viewport Height)
+
+  /* Remove qualquer margem que possa ter sobrado */
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

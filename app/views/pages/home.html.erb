@@ -1,2 +1,14 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<%# app/views/pages/home.html.erb %>
+
+<div class="home-banner">
+  <div class="text-center text-white p-3">
+    <h1 class="display-2 fw-bold mb-3">Bem-vindo ao Go_Further</h1>
+    <p class="fs-4 mb-5 opacity-75">Receba dicas de lugares fora do óbvio com IA.</p>
+
+    <% if user_signed_in? %>
+      <%= link_to "Ver meus roteiros", chats_path, class: "btn btn-primary btn-lg rounded-pill px-5 shadow" %>
+    <% else %>
+      <%= link_to "Começar agora", new_user_session_path, class: "btn btn-primary btn-lg rounded-pill px-5 shadow" %>
+    <% end %>
+  </div>
+</div>

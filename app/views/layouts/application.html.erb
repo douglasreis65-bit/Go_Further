@@ -15,7 +15,7 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
+
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
@@ -25,7 +25,8 @@
 
     <%= render "shared/flashes" %>
 
-    <main class="container mt-4">
+    <%# A mágica acontece aqui: removemos o container apenas na Home %>
+    <main class="<%= (controller_name == 'pages' && action_name == 'home') ? '' : 'container mt-4' %>">
       <%= yield %>
     </main>
   </body>

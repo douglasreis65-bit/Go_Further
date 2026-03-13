@@ -16,3 +16,10 @@
 @import "chat_styles"; // Não precisa colocar o "_" nem o ".scss" aqui
 
 @import "chat_styles";
+@import "pages/home";
+
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; // Evita barras de rolagem horizontais indesejadas
+}
